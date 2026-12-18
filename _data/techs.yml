@@ -1,0 +1,28 @@
+# Tecnologias exibidas na seção "Experiência / My Expertise".
+# A chave de cada grupo é o nome do título em _data/data.yml e _data/dataen.yml (about.<chave>).
+- group: design
+  items:
+    - { name: Canva, icon: devicon-canva-original }
+    - { name: HTML5, icon: devicon-html5-plain }
+    - { name: .NET Core, icon: devicon-dotnetcore-plain }
+    - { name: Blazor, icon: devicon-blazor-original }
+- group: code
+  items:
+    - { name: C#, icon: devicon-csharp-plain }
+    - { name: PHP, icon: devicon-php-plain }
+    - { name: Java, icon: devicon-java-plain }
+    - { name: Docker, icon: devicon-docker-plain }
+- group: data
+  items:
+    - { name: Azure SQL, icon: devicon-azuresqldatabase-plain }
+    - { name: MySQL, icon: devicon-mysql-plain }
+    - { name: SQL Server, icon: devicon-microsoftsqlserver-plain }
+    - { name: MongoDB, icon: devicon-mongodb-plain }
+- group: tools
+  items:
+    - { name: Git, icon: devicon-git-plain }
+    - { name: GitHub, icon: devicon-github-original }
+    - { name: Visual Studio, icon: devicon-visualstudio-plain }
+    - { name: VS Code, icon: devicon-vscode-plain }
+    - { name: NuGet, icon: devicon-nuget-original }
+    - { name: Android Studio, icon: devicon-androidstudio-plain }

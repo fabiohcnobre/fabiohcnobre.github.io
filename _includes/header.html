@@ -16,17 +16,28 @@
         <span class="site-description">{{menu.subtitle}}</span>
       </h1>
       <div class="meuheader-icons">
-        <a aria-label="Envie um e-mail" href="mailto:{{site.email}}"><i class="icon fa fa-envelope"></i></a>
-        <a aria-label="Chame no Whatsapp" href="{{site.whatsapp}}"><i class="icon fa fa-whatsapp"></i></a>
-        <a aria-label="Meu linkedin" target="_blank" href="https://linkedin.com/in/{{site.linkedin_username}}#"><i class="icon fa-brands fa-linkedin" aria-hidden="true"></i></a>
-        <a aria-label="Meu Twitter" target="_blank" href="https://x.com/{{site.twitter_username}}#"><i class="icon fa-brands fa-x-twitter" aria-hidden="true"></i></a>
-        <a aria-label="Meu Github" target="_blank" href="https://github.com/{{site.github_username}}"><i class="icon fa fa-github-alt" aria-hidden="true"></i></a>
-        <a aria-label="Meu BlueSky" target="_blank" href="https://bsky.app/profile/fabiohcnobre.dev.br"><i class="icon fa-brands fa-bluesky" aria-hidden="true"></i></a>
+        <a class="social-btn" style="--brand:#ea4335" data-tip="E-mail" aria-label="Envie um e-mail" href="mailto:{{site.email}}"><i class="fa fa-envelope" aria-hidden="true"></i></a>
+        <a class="social-btn" style="--brand:#25d366" data-tip="WhatsApp" aria-label="Chame no Whatsapp" href="{{site.whatsapp}}"><i class="fa fa-whatsapp" aria-hidden="true"></i></a>
+        <a class="social-btn" style="--brand:#0a66c2" data-tip="LinkedIn" aria-label="Meu linkedin" target="_blank" rel="noopener" href="https://linkedin.com/in/{{site.linkedin_username}}#"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+        <a class="social-btn" style="--brand:#000000" data-tip="X" aria-label="Meu Twitter" target="_blank" rel="noopener" href="https://x.com/{{site.twitter_username}}#"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+        <a class="social-btn" style="--brand:#181717" data-tip="GitHub" aria-label="Meu Github" target="_blank" rel="noopener" href="https://github.com/{{site.github_username}}"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+        <a class="social-btn" style="--brand:#1185fe" data-tip="Bluesky" aria-label="Meu BlueSky" target="_blank" rel="noopener" href="https://bsky.app/profile/fabiohcnobre.dev.br"><i class="fa-brands fa-bluesky" aria-hidden="true"></i></a>
       </div>
       <div class="header-links">
-        <a class="link" href="#about" data-scroll>{{menu.about}}</a>
-        <a class="link" href="#projects" data-scroll>{{menu.projects}}</a>
-        <a class="link" href="{{menu.link}}" >{{menu.language}}</a>
+        <a class="hero-btn hero-btn--primary" href="#projects" data-scroll>{{menu.projects}} <span aria-hidden="true">→</span></a>
+        <a class="hero-btn hero-btn--glass" href="#about" data-scroll>{{menu.about}}</a>
+      </div>
+      <div class="lang-switch">
+        <i class="fa-solid fa-globe" aria-hidden="true"></i>
+        {% if page.language == "en" %}
+        <a href="{{menu.link}}" hreflang="pt-BR" lang="pt-BR" aria-label="{{menu.language}}">PT</a>
+        <span class="lang-switch__sep" aria-hidden="true">|</span>
+        <span class="lang-switch__current" aria-current="true">EN</span>
+        {% else %}
+        <span class="lang-switch__current" aria-current="true">PT</span>
+        <span class="lang-switch__sep" aria-hidden="true">|</span>
+        <a href="{{menu.link}}" hreflang="en" lang="en" aria-label="{{menu.language}}">EN</a>
+        {% endif %}
       </div>
   </div>
   <a class="down" href="#about" aria-label="{{menu.about}}" data-scroll><i class="icon fa fa-chevron-down" aria-hidden="true"></i></a>

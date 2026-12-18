@@ -1,27 +1,34 @@
-{% assign projects = data.projects %} 
+{% assign projects = data.projects %}
 <section id="projects">
-  <div class="user-details">
-    <h1> {{projects.title}} </h1>
-    <p> {{ projects.detail}} </p>
-  </div>
-  {% for project in data.listprojects %}   
-  {% assign projeto = project.project %}  
-  <div class="user-projects">      
-      <div class="{{projeto.classcontem}}">
-        <h3>{{projeto.title}}</h3>
-        <ul>
-          <li>{{projeto.subtitle}}</li>
+  <header class="section-head">
+    <span class="section-head__eyebrow" aria-hidden="true">02 /</span>
+    <h1 class="section-head__title">{{ projects.title }}</h1>
+    <p class="section-head__lead">{{ projects.detail }}</p>
+  </header>
+
+  <div class="project-list">
+    {% for project in data.listprojects %}
+    {% assign projeto = project.project %}
+    {% assign external = projeto.link | slice: 0, 4 %}
+    <article class="project-card {% cycle '', 'project-card--reverse' %}">
+      {% if projeto.imagem %}
+      <div class="project-card__media">
+        <img loading="lazy" alt="{{ projeto.imgalt }}" src="{{ projeto.imagem | prepend: site.baseurl }}" />
+      </div>
+      {% endif %}
+      <div class="project-card__body">
+        <span class="project-card__index" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }} / {{ forloop.length | prepend: '0' | slice: -2, 2 }}</span>
+        <h2 class="project-card__title">{{ projeto.title }}</h2>
+        {% assign tags = projeto.subtitle | split: ' - ' %}
+        <ul class="project-card__tags">
+          {% for tag in tags %}<li>{{ tag | strip }}</li>{% endfor %}
         </ul>
-        <p>{{projeto.details}}</p>
-        {% if projeto.link %} 
-        <a class="project-link" href="{{projeto.link}}">{{projeto.linklabel}}</a>
+        <p class="project-card__text">{{ projeto.details }}</p>
+        {% if projeto.link %}
+        <a class="btn-cta btn-cta--ghost" href="{{ projeto.link }}"{% if external == 'http' %} target="_blank" rel="noopener"{% endif %}>{{ projeto.linklabel }} <span aria-hidden="true">→</span></a>
         {% endif %}
       </div>
-      <div class="{{projeto.posicaoimagem}}">
-        {% if projeto.imagem %} 
-        <img alt="{{ projeto.imgalt}}" src="{{ projeto.imagem | prepend: site.baseurl }}" />
-        {% endif %}
-      </div>
-  </div>         
-  {% endfor %} 
+    </article>
+    {% endfor %}
+  </div>
 </section>

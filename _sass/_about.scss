@@ -12,8 +12,191 @@
   margin: 5px auto;
 }
 
-/* ---------- Cartões de tecnologias ---------- */
+/* ---------- Tokens compartilhados das seções ---------- */
 $tech-accent: #22d3ee;
+$mono: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace;
+
+:root {
+  --sec-surface: #ffffff;
+  --sec-border: rgba(52, 59, 191, 0.14);
+  --sec-text: #3d4257;
+  --sec-heading: #1d2033;
+  --sec-muted: #5b6078;
+  --sec-chip-bg: rgba(52, 59, 191, 0.07);
+  --sec-chip-text: #343BBF;
+  --sec-shadow: 0 10px 30px rgba(20, 24, 60, 0.07);
+  --sec-media-bg: linear-gradient(135deg, #eef1fb, #e3f7fb);
+  --sec-accent: #0e7490;
+}
+
+[data-bs-theme="dark"] {
+  --sec-surface: rgba(255, 255, 255, 0.035);
+  --sec-border: rgba(155, 184, 255, 0.14);
+  --sec-text: #c9d1e4;
+  --sec-heading: #f1f4fb;
+  --sec-muted: #9aa4c0;
+  --sec-chip-bg: rgba(34, 211, 238, 0.1);
+  --sec-chip-text: #7fe3f3;
+  --sec-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  --sec-media-bg: linear-gradient(135deg, #3a4470, #24506b);
+  --sec-accent: #22d3ee;
+}
+
+/* Cabeçalho das seções */
+.section-head {
+  text-align: center;
+  margin: 0 auto 28px;
+  padding-top: 56px;
+}
+
+.section-head__eyebrow {
+  display: inline-block;
+  font-family: $mono;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: var(--sec-accent);
+}
+
+.section-head__title {
+  position: relative;
+  margin: 4px 0 0;
+  padding: 0 0 14px;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 700;
+  color: var(--sec-heading);
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 56px;
+    height: 3px;
+    border-radius: 3px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, $main, $tech-accent);
+  }
+}
+
+.section-head__lead {
+  max-width: 620px;
+  margin: 16px auto 0;
+  font-size: 1.05rem;
+  color: var(--sec-muted);
+}
+
+/* Botão principal */
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(90deg, $main, #2b8fd6);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(52, 59, 191, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+
+  span {
+    transition: transform 0.2s ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(52, 59, 191, 0.35);
+    span {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.btn-cta--ghost {
+  color: var(--sec-chip-text);
+  background: transparent;
+  border-color: var(--sec-border);
+  box-shadow: none;
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+    background: linear-gradient(90deg, $main, #2b8fd6);
+    border-color: transparent;
+  }
+}
+
+/* Janela "README.md" da experiência */
+.intro-window {
+  max-width: 820px;
+  margin: 0 auto;
+  overflow: hidden;
+  text-align: left;
+  background: var(--sec-surface);
+  border: 1px solid var(--sec-border);
+  border-radius: 16px;
+  box-shadow: var(--sec-shadow);
+}
+
+.intro-window__bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--sec-border);
+  background: var(--sec-chip-bg);
+}
+
+.intro-window__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff5f57;
+  &:nth-child(2) { background: #febc2e; }
+  &:nth-child(3) { background: #28c840; }
+}
+
+.intro-window__file {
+  margin-left: 10px;
+  font-family: $mono;
+  font-size: 0.8rem;
+  color: var(--sec-muted);
+}
+
+.intro-window__body {
+  padding: 26px 30px 30px;
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: var(--sec-text);
+
+  p {
+    margin: 0 0 14px;
+  }
+
+  p:first-child {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--sec-heading);
+  }
+
+  .btn-cta {
+    margin-top: 8px;
+  }
+
+  @media only screen and (max-width: $cut) {
+    padding: 20px 20px 24px;
+    font-size: 1rem;
+    p:first-child {
+      font-size: 1.08rem;
+    }
+  }
+}
+
+/* ---------- Cartões de tecnologias ---------- */
 
 .tech-grid {
   --tech-card-bg: #ffffff;
@@ -105,6 +288,8 @@ $tech-accent: #22d3ee;
 
 .tech-card__title {
   margin: 0;
+  padding: 0;
+  color: var(--sec-heading);
   font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -113,12 +298,12 @@ $tech-accent: #22d3ee;
 .tech-card__prompt,
 .tech-card__count,
 .tech-item__name {
-  font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace;
+  font-family: $mono;
 }
 
 .tech-card__prompt {
   margin-right: 4px;
-  color: $tech-accent;
+  color: var(--sec-accent);
   font-weight: 700;
 }
 

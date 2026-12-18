@@ -17,7 +17,8 @@ about:
      data: Banco de Dados
      tools: Ferramentas
      detail: |
-          Criador de conteúdo, apaixonado por tecnologia e inovação. /
+          Criador de conteúdo, apaixonado por tecnologia e inovação.
+
           Analista de sistemas orientado por resultados, com excelentes habilidades de comunicação, além de profundo conhecimento de sistemas digitais e processo de gestão de empresa e financeiro.
 
 
@@ -47,7 +48,7 @@ listprojects:
                A Metanet é uma empresa especializada em desenvolvimento de sistemas de automação para Revendedores, Distribuidores de Combustíveis, Lojas de Conveniência e Lubrificantes e está no mercado desde 1997.
      - project:      
           title: Ciaf Emissor de Nota Fiscal Eletrônica
-          subtitle: 'C# - WPF - My SQL - NF-e, NFC-e, CT-e e MDF-e'
+          subtitle: 'C# - WPF - MySQL - NF-e, NFC-e, CT-e e MDF-e'
           imagem: /assets/img/ciafemissor.jpg
           imgalt: Imagem do CIAF
           posicaoimagem: images-left
@@ -59,7 +60,7 @@ listprojects:
                Esta solução está preparada e homologada em todos os estados e atende plenamente a atual legislação tributária.
      - project: 
           title: Sou + Conectado - Extensão PUC Minas
-          subtitle: 'Maquina virtual Java - Banco de Dados' 
+          subtitle: 'Máquina Virtual Java - Banco de Dados' 
           imagem: /assets/img/soumaisconectado.jpg 
           imgalt: Imagem do Sou + Conectado
           posicaoimagem: images-left   

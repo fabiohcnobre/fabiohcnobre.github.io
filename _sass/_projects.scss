@@ -1,81 +1,162 @@
 #projects {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+  @media only screen and (min-width: $cut) {
+    width: 85%;
+  }
+}
+
+/* ---------- Cartões de projeto ---------- */
+.project-list {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  width: 90%;
-  max-width: 960px;
-  margin: 0 auto;
-  @media only screen and (min-width: $cut) {
-    width: 80%;
+  gap: 28px;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+  background: var(--sec-surface);
+  border: 1px solid var(--sec-border);
+  border-radius: 18px;
+  box-shadow: var(--sec-shadow);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba($tech-accent, 0.45);
+    box-shadow: 0 16px 36px rgba(52, 59, 191, 0.18);
+
+    .project-card__media img {
+      transform: scale(1.04);
+    }
+  }
+
+  @media only screen and (min-width: 820px) {
+    grid-template-columns: 5fr 6fr;
+    align-items: stretch;
+
+    &.project-card--reverse {
+      grid-template-columns: 6fr 5fr;
+      .project-card__media {
+        order: 2;
+      }
+    }
   }
 }
 
-.user-projects {
-  margin: 20px auto;
+.project-card__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  padding: 22px;
+  overflow: hidden;
+  background: var(--sec-media-bg);
+
+  /* grade sutil atrás da imagem */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(52, 59, 191, 0.16) 1px, transparent 1px);
+    background-size: 18px 18px;
+    pointer-events: none;
+  }
+
   img {
+    position: relative;
     max-width: 100%;
-    height: auto;
-    border-radius: 5px;
+    max-height: 100%;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(20, 24, 60, 0.18);
+    transition: transform 0.4s ease;
   }
-  h5 {
-    margin: 0;
+
+  @media only screen and (min-width: 820px) {
+    aspect-ratio: auto;
+    min-height: 280px;
   }
+}
+
+.project-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 26px 28px 28px;
+  text-align: left;
+
+  @media only screen and (max-width: $cut) {
+    padding: 20px 20px 24px;
+  }
+}
+
+.project-card__index {
+  font-family: $mono;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--sec-accent);
+}
+
+.project-card__title {
+  margin: 6px 0 12px;
+  padding: 0;
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--sec-heading);
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+
   li {
-    color: $main;
-    font-size: 1.1rem;
-  }
-  p {
-    margin-right: 5px;
-  }
-}
-
-.contents {
-  @media only screen and (min-width: $cut) {
-    margin-left: 0;
-    width: 48%;
+    padding: 4px 10px;
+    font-family: $mono;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--sec-chip-text);
+    background: var(--sec-chip-bg);
+    border-radius: 999px;
   }
 }
 
-.contents-left {
-  @media only screen and (min-width: $cut) {
-    float: left;
-    margin-top: -5%;
-    width: 48%;
+.project-card__text {
+  margin: 0 0 20px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--sec-text);
+}
+
+.project-card .btn-cta {
+  margin-top: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-card__media img,
+  .btn-cta,
+  .btn-cta span {
+    transition: none;
+  }
+  .project-card:hover,
+  .project-card:hover .project-card__media img {
+    transform: none;
   }
 }
 
-.contents-right {
-  @media only screen and (min-width: $cut) {
-    float: right;
-    margin-top: -5%;
-    width: 48%;
-  }
-}
-
-.images-right {
-  @media only screen and (min-width: $cut) {
-    float: right;
-    width: 48%;
-  }
-  img {
-    @media only screen and (min-width: $cut) {
-      float: right;
-    }
-  }
-}
-
-.images-left {
-  @media only screen and (min-width: $cut) {
-    float: left;
-    width: 48%;
-  }
-  img {
-    @media only screen and (min-width: $cut) {
-      float: left;
-    }
-  }
-}
-
+/* Botão usado nas páginas internas (camera, sou-mais-conectado) */
 .project-link {
   display: inline-block;
   margin: 10px 0px;
@@ -91,14 +172,7 @@
   transition: color 0.3s ease-out,
               background-color 0.3s ease-out,
               border-color 0.3s ease-out;
-  &:hover {
-    background-color: $purple;
-    border-color: $purple;
-    color: #fff;
-    transition: color 0.3s ease-in,
-                background-color 0.3s ease-in,
-                border-color 0.3s ease-in;
-  }
+  &:hover,
   &:active {
     background-color: $purple;
     border-color: $purple;

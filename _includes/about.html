@@ -1,10 +1,23 @@
 {% assign about = data.about %}
 <section id="about">
-  <div class="user-details">
-    <h1> {{about.title}} </h1>
-    <p> {{ about.detail | markdownify }}</p>
-    <a class="project-link" href="{{ about.curriculumLink }}">{{about.curriculum}}</a>
+  <header class="section-head">
+    <span class="section-head__eyebrow" aria-hidden="true">01 /</span>
+    <h1 class="section-head__title">{{ about.title }}</h1>
+  </header>
+
+  <div class="intro-window">
+    <div class="intro-window__bar" aria-hidden="true">
+      <span class="intro-window__dot"></span>
+      <span class="intro-window__dot"></span>
+      <span class="intro-window__dot"></span>
+      <span class="intro-window__file">README.md</span>
+    </div>
+    <div class="intro-window__body">
+      {{ about.detail | markdownify }}
+      <a class="btn-cta" href="{{ about.curriculumLink }}">{{ about.curriculum }} <span aria-hidden="true">→</span></a>
+    </div>
   </div>
+
   <div class="tech-grid">
     {% for group in site.data.techs %}
     <article class="tech-card">

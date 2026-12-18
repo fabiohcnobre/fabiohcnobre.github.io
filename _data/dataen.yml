@@ -17,7 +17,8 @@ about:
      data: Database
      tools: Tools
      detail: |
-          Content creator and programming developer! 
+          Content creator and programming developer!
+
           Results-oriented systems analyst, with excellent communication skills, as well as in-depth knowledge of digital systems and company and financial management processes.
 
 footer:  
@@ -46,7 +47,7 @@ listprojects:
                Metanet is a company specialized in developing automation systems for Resellers, Fuel Distributors, Convenience Stores and Lubricants and has been on the market since 1997.
      - project:      
           title: Ciaf - NF-e & NFC-e
-          subtitle: 'C# - WPF - My SQL - NF-e, NFC-e, CT-e e MDF-e'
+          subtitle: 'C# - WPF - MySQL - NF-e, NFC-e, CT-e e MDF-e'
           imagem: /assets/img/ciafemissor.jpg
           imgalt: CIAF
           posicaoimagem: images-right

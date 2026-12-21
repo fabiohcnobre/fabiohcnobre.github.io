@@ -31,29 +31,58 @@ image: https://fabiohcnobre.dev.br/assets/img/logo2.png
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
 <script>
-  // Defina a URL do stream (HLS .m3u8) aqui quando a câmera estiver disponível.
-  // Ex: const CAMERA_STREAM_URL = "https://meu-servidor/camera-pocos-de-caldas/index.m3u8";
-  const CAMERA_STREAM_URL = "";
+  // Vídeo servido pelo Android (go2rtc) através do Cloudflare Tunnel.
+  // Veja camera-kit/README.md para montar o retransmissor.
+  const CAMERA_STREAM_URL = "https://camera.fabiohcnobre.dev.br/api/stream.m3u8?src=camera&mp4";
+  const RETRY_MS = 15000;
 
   (function () {
     if (!CAMERA_STREAM_URL) return;
 
     const video = document.getElementById("camera-stream");
     const placeholder = document.getElementById("camera-placeholder");
+    let hls = null;
+    let retryTimer = null;
 
     function showStream() {
       placeholder.style.display = "none";
       video.style.display = "block";
+      video.play().catch(function () {});
     }
 
-    if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      video.src = CAMERA_STREAM_URL;
-      video.addEventListener("loadedmetadata", showStream);
-    } else if (window.Hls && Hls.isSupported()) {
-      const hls = new Hls();
-      hls.loadSource(CAMERA_STREAM_URL);
-      hls.attachMedia(video);
-      hls.on(Hls.Events.MANIFEST_PARSED, showStream);
+    function showOffline() {
+      video.style.display = "none";
+      placeholder.style.display = "flex";
     }
+
+    // A câmera pode estar fora do ar (Android reiniciando, sem internet…):
+    // mostra o aviso e tenta de novo sozinha.
+    function scheduleRetry() {
+      showOffline();
+      if (hls) { hls.destroy(); hls = null; }
+      clearTimeout(retryTimer);
+      retryTimer = setTimeout(start, RETRY_MS);
+    }
+
+    function start() {
+      if (window.Hls && Hls.isSupported()) {
+        hls = new Hls({ lowLatencyMode: true, liveDurationInfinity: true });
+        hls.on(Hls.Events.MANIFEST_PARSED, showStream);
+        hls.on(Hls.Events.ERROR, function (_e, data) {
+          if (data.fatal) scheduleRetry();
+        });
+        hls.loadSource(CAMERA_STREAM_URL);
+        hls.attachMedia(video);
+      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        video.src = CAMERA_STREAM_URL;
+        video.load();
+      }
+    }
+
+    // Safari/iPhone toca HLS nativo.
+    video.addEventListener("loadedmetadata", function () { if (!hls) showStream(); });
+    video.addEventListener("error", function () { if (!hls) scheduleRetry(); });
+
+    start();
   })();
 </script>

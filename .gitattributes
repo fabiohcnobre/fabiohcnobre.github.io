@@ -2,3 +2,6 @@
 /.yarn/releases/*    binary
 /.yarn/plugins/**/*  binary
 /.pnp.*              binary linguist-generated
+
+# Scripts que rodam no Android/Linux precisam de LF
+*.sh text eol=lf
